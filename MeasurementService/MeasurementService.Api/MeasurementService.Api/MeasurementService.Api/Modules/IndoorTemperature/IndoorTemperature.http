@@ -1,0 +1,58 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@host = http://localhost:5276
+@path = /api/measurements/inside/temperature
+
+### 1. Latest before anything is saved → 404
+GET {{host}}{{path}}/latest
+
+### 2. Valid measurement → 201
+POST {{host}}{{path}}
+Content-Type: application/json
+
+{
+  "deviceId": "temp-inside-01",
+  "type": "temperature",
+  "location": "inside",
+  "value": 21.4,
+  "unit": "°C",
+  "timestamp": "2026-12-11 15:00 +01:00"
+}
+
+### 3. Latest → 200 with 21.4
+GET {{host}}{{path}}/latest
+
+### 4. Negative value + wrong unit → 400 with two errors
+POST {{host}}{{path}}
+Content-Type: application/json
+
+{
+  "deviceId": "temp-inside-01",
+  "value": -3.0,
+  "unit": "%",
+  "timestamp": "2026-12-11 15:05 +01:00"
+}
+
+### 5. No time zone + blank deviceId → 400 with two errors
+POST {{host}}{{path}}
+Content-Type: application/json
+
+{
+  "deviceId": "   ",
+  "value": 22.0,
+  "unit": "°C",
+  "timestamp": "2026-12-11 15:05"
+}
+
+### 6. Latest again → STILL 21.4 (bad data was not saved)
+GET {{host}}{{path}}/latest
+
+### 7. Edge case: exactly 0 °C → 201 (zero isn't negative)
+POST {{host}}{{path}}
+Content-Type: application/json
+
+{
+  "deviceId": "temp-inside-01",
+  "value": 0,
+  "unit": "°C",
+  "timestamp": "2026-12-11 15:10 +01:00"
+}
