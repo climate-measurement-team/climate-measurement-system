@@ -1,7 +1,8 @@
 public class HumidityMeasurement
 {
-    public required string DeviceId { get; set; }
-    public required double Value { get; set; }
-    public required string Unit { get; set; }
-    public required DateTimeOffset Timestamp { get; set; }
+    public string? DeviceId { get; set; }
+    public double? Value { get; set; }
+    public string? Unit { get; set; }
+    public string? Timestamp { get; set; }
+    public DateTimeOffset? ParsedTimestamp { get; set; }
 }

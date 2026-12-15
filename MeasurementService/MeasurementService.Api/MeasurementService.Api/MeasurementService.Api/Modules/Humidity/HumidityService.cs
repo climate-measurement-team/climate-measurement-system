@@ -1,3 +1,5 @@
+using System.Globalization;
+
 public class HumidityService
 {
     private readonly HumidityRepository _repository;
@@ -16,11 +18,36 @@ public class HumidityService
                 Succeeded = false,
                 Message = "DeviceId invalid"
                 };
-            } 
+            }
+        
+        if (string.IsNullOrWhiteSpace(measurement.Timestamp) ||
+            !DateTimeOffset.TryParseExact(
+            measurement.Timestamp,
+            "yyyy-MM-dd'T'HH:mm:sszzz",
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out var timestamp))
+                {
+                return new HumidityMeasurementResult
+                    {
+                    Succeeded = false,
+                    Message = "Timestamp missing or invalid"
+                    };
+                }
+        measurement.ParsedTimestamp = timestamp;
 
-        if (!double.IsFinite(measurement.Value) ||
-            measurement.Value < 0 ||
-            measurement.Value > 100)
+        if (measurement.Value == null)
+            {
+            return new HumidityMeasurementResult
+                {
+                Succeeded = false,
+                Message = "Humidity value missing"
+                };
+            }
+
+        if (!double.IsFinite(measurement.Value.Value) ||
+            measurement.Value.Value < 0 ||
+            measurement.Value.Value > 100)
             {
                 return new HumidityMeasurementResult
                 {
@@ -37,8 +64,6 @@ public class HumidityService
                 Message = "Humidity unit invalid"
                 };
             }
-
-        //add validation of timestamp here
 
         _repository.AddMeasurement(measurement);
         return new HumidityMeasurementResult

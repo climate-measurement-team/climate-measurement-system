@@ -16,6 +16,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.MapHumidityEndpoints();
 
 app.Run();

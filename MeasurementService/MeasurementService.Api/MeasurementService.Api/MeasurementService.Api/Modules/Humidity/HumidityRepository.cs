@@ -10,7 +10,7 @@ public class HumidityRepository
     public HumidityMeasurement? GetLatestMeasurement()
     {
         return _measurements
-            .OrderByDescending(m => m.Timestamp)
+            .OrderByDescending(m => m.ParsedTimestamp)
             .FirstOrDefault();
     }
 
