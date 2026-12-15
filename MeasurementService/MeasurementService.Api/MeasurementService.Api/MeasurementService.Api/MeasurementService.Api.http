@@ -9,3 +9,19 @@ GET {{MeasurementService.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+###
+POST http://localhost:5276/api/measurements/outside/temperature
+Content-Type: application/json
+
+{
+  "deviceId": "temp-outside-01",
+  "type": "temperature",
+  "location": "outside",
+  "value": -2.5,
+"unit": "°C",
+"timestamp": "2026-12-15T08:15:00+01:00"
+}
+###
+
+GET http://localhost:5276/api/measurements/outside/temperature/latest
+Accept: application/json
