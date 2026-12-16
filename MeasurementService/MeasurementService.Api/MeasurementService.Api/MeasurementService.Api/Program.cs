@@ -1,12 +1,13 @@
 using MeasurementService.Api.Modules.IndoorTemperature;
+using MeasurementService.Api.Modules.OutdoorTemperature;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddIndoorTemperatureModule();
+builder.Services.AddOutdoorTemperatureModule();
 
 var app = builder.Build();
 
@@ -18,7 +19,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-
 app.MapIndoorTemperatureEndpoints();
+app.MapOutdoorTemperatureEndpoints();
 
 app.Run();
