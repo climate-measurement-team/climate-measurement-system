@@ -1,3 +1,4 @@
+using MeasurementService.Api.Modules.Humidity;
 using MeasurementService.Api.Modules.OutdoorTemperature;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,9 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Register services
 builder.Services.AddOpenApi();
 
-builder.Services.AddSingleton<HumidityRepository>();
-builder.Services.AddScoped<HumidityService>();
-
+builder.Services.AddIndoorHumidityModule();
 builder.Services.AddOutdoorTemperatureModule();
 
 var app = builder.Build();
@@ -20,7 +19,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapHumidityEndpoints();
+app.MapIndoorHumidityEndpoints();
 app.MapOutdoorTemperatureEndpoints();
 
 app.Run();

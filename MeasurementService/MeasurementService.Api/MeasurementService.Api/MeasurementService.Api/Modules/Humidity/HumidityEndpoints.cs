@@ -1,26 +1,42 @@
+namespace MeasurementService.Api.Modules.Humidity;
+
 public static class HumidityEndpoints
 {
-    public static void MapHumidityEndpoints(this IEndpointRouteBuilder app)
+    private const string BasePath = "/api/measurements/indoor/humidity";
+
+    // 1. Register module services
+    public static IServiceCollection AddIndoorHumidityModule(
+        this IServiceCollection services)
     {
-        app.MapPost("/api/measurements/indoor/humidity",
+        services.AddSingleton<HumidityRepository>();
+        services.AddScoped<HumidityService>();
+
+        return services;
+    }
+
+    // 2. Map endpoints
+    public static WebApplication MapIndoorHumidityEndpoints(
+        this WebApplication app)
+    {
+        app.MapPost(BasePath,
             (HumidityMeasurement measurement, HumidityService service) =>
             {
                 var result = service.AddMeasurement(measurement);
 
                 if (result.Succeeded)
-                    {
+                {
                     return Results.Created(
-                        "/api/measurements/indoor/humidity/latest",
-                        result.Measurement
-                        );
-                    }
+                        $"{BasePath}/latest",
+                        result.Measurement);
+                }
+
                 return Results.BadRequest(new
-                    {
+                {
                     message = result.Message
-                    });
+                });
             });
-        
-        app.MapGet("/api/measurements/indoor/humidity/latest",
+
+        app.MapGet($"{BasePath}/latest",
             (HumidityService service) =>
             {
                 var measurement = service.GetLatestMeasurement();
@@ -29,10 +45,13 @@ public static class HumidityEndpoints
                 {
                     return Results.NotFound(new
                     {
-                    message = "No humidity measurements found"
+                        message = "No humidity measurements found"
                     });
                 }
+
                 return Results.Ok(measurement);
             });
+
+        return app;
     }
 }
