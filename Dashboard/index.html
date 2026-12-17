@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Measurement System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>Climate Measurement System</h1>
+        <p>Latest climate measurements</p>
+    </header>
+
+    <main class="dashboard">
+        <section class="measurement-card" id="indoor-temperature-card">
+            <h2>Indoor Temperature</h2>
+
+            <div class="measurement-value">
+                <span class="value" id="indoor-temperature-value">--</span>
+                <span class="unit">°C</span>
+            </div>
+
+            <p class="timestamp" id="indoor-temperature-timestamp">
+                No measurement yet
+            </p>
+
+            <p class="status" id="indoor-temperature-status">
+                Waiting for data
+            </p>
+        </section>
+
+        <section class="measurement-card" id="outdoor-temperature-card">
+            <h2>Outdoor Temperature</h2>
+
+            <div class="measurement-value">
+                <span class="value" id="outdoor-temperature-value">--</span>
+                <span class="unit">°C</span>
+            </div>
+
+            <p class="timestamp" id="outdoor-temperature-timestamp">
+                No measurement yet
+            </p>
+
+            <p class="status" id="outdoor-temperature-status">
+                Waiting for data
+            </p>
+        </section>
+
+        <section class="measurement-card" id="indoor-humidity-card">
+            <h2>Indoor Humidity</h2>
+
+            <div class="measurement-value">
+                <span class="value" id="indoor-humidity-value">--</span>
+                <span class="unit">%</span>
+            </div>
+
+            <p class="timestamp" id="indoor-humidity-timestamp">
+                No measurement yet
+            </p>
+
+            <p class="status" id="indoor-humidity-status">
+                Waiting for data
+            </p>
+        </section>
+    </main>
+<script src="Scripts/dashboard.js"></script>
+</body>
+</html>
