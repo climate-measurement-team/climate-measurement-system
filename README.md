@@ -35,20 +35,21 @@ Datakälla → MQTT-broker → Relay-applikation → Backend API → Dashboard
 
 Backend är uppbyggd som en modulär monolit i ASP.NET Core. Varje mätområde hanteras av en separat modul i samma applikation.
 
-Dashboarden är planerad men har ännu inte påbörjats. Den ska hämta mätvärden från backendens API.
+Dashboarden är implementerad som en webbsida och hämtar mätvärden från backendens API. Den visar bland annat den senaste utomhustemperaturen med värde, enhet, tidsstämpel och status.
 
 ## 5. Projektstruktur
 
 Projektet är organiserat som en ASP.NET Core-applikation med separata moduler för respektive mätområde.
 
 ```text
+```text
 climate-measurement-system/
 │
-├── .devcontainer/
-│
-├── climate-relay-source/
-│   ├── ClimateRelay.csproj
-│   └── Program.cs
+├── Dashboard/
+│   ├── Scripts/
+│   │   └── dashboard.js
+│   ├── index.html
+│   └── styles.css
 │
 ├── docs/
 │   ├── IndoorHumidity-TestCases.md
@@ -79,11 +80,9 @@ climate-measurement-system/
 │           │       └── OutdoorTemperatureService.cs
 │           │
 │           ├── Properties/
-│           │   └── launchSettings.json
-│           │
 │           ├── Program.cs
-│           ├── MeasurementService.Api.csproj
-│           └── MeasurementService.Api.http
+│           ├── appsettings.json
+│           └── MeasurementService.Api.csproj
 │
 ├── .gitignore
 └── README.md
