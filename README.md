@@ -2,7 +2,7 @@
 
 ## 1. Projektbeskrivning
 
-Vi utvecklar ett backend-system för ett klimatmätningssystem. Systemet tar emot mätdata från sensorer via en relay-applikation, hanterar och validerar informationen via ett gemensamt REST API och ska senare presentera mätvärden i en dashboard.
+Vi utvecklar ett backend-system för ett klimatmätningssystem. Systemet tar emot mätdata från sensorer via en relay-applikation, hanterar och validerar informationen via ett gemensamt REST API och presenterar de senaste mätvärdena i en dashboard.
 
 Projektet är uppbyggt som en modulär monolit där varje mätområde har en separat modul med egna endpoints, services och repositories.
 
@@ -27,7 +27,7 @@ Projektet är uppbyggt som en modulär monolit där varje mätområde har en sep
 
 ## 4. Systemöversikt
 
-Systemet består av datakällor, en MQTT-broker, en relay-applikation, en gemensam backend och en planerad dashboard.
+Systemet består av datakällor, en MQTT-broker, en relay-applikation, en gemensam backend och en dashboard med tre mätkort som visar de tre modulernas data.
 
 **Dataflöde:**
 
@@ -35,13 +35,12 @@ Datakälla → MQTT-broker → Relay-applikation → Backend API → Dashboard
 
 Backend är uppbyggd som en modulär monolit i ASP.NET Core. Varje mätområde hanteras av en separat modul i samma applikation.
 
-Dashboarden är implementerad som en webbsida och hämtar mätvärden från backendens API. Den visar bland annat den senaste utomhustemperaturen med värde, enhet, tidsstämpel och status.
+Dashboarden är implementerad som en webbsida och hämtar de senaste mätvärdena från backendens API för samtliga tre mätområden. Den visar värde, enhet, tidsstämpel och status för inomhustemperatur, utomhustemperatur och luftfuktighet inomhus. Dashboarden uppdaterar mätvärdena automatiskt med jämna intervall.
 
 ## 5. Projektstruktur
 
 Projektet är organiserat som en ASP.NET Core-applikation med separata moduler för respektive mätområde.
 
-```text
 ```text
 climate-measurement-system/
 │
@@ -59,7 +58,7 @@ climate-measurement-system/
 │   └── MeasurementService.Api/
 │       └── MeasurementService.Api/
 │           ├── Modules/
-│           │   ├── Humidity/
+│           │   ├── IndoorHumidity/
 │           │   │   ├── HumidityEndpoints.cs
 │           │   │   ├── HumidityMeasurement.cs
 │           │   │   ├── HumidityMeasurementResult.cs
@@ -130,12 +129,7 @@ Testfall och testresultat dokumenteras i mappen `docs`.
 
 ### IndoorHumidity
 
-Testfallen för luftfuktighetsmodulen finns i [IndoorHumidity-TestCases.md](docs/IndoorHumidity-TestCases.md).
-
-Två manuella testfall har genomförts:
-
-- TC-HUM-01: Registrera och hämta giltig luftfuktighetsmätning.
-- TC-HUM-02: Avvisa ogiltig luftfuktighetsmätning och kontrollera att tidigare giltig mätning finns kvar.
+Testfall och testresultat dokumenteras i [IndoorHumidity-TestCases.md](docs/IndoorHumidity-TestCases.md).
 
 ### OutdoorTemperature
 
@@ -144,6 +138,10 @@ Testfall och testresultat dokumenteras i [test-outdoor-temperature.md](docs/test
 ### IndoorTemperature
 
 Testning och testresultat dokumenteras när modulens verifiering är genomförd.
+
+### Integrationstest av dashboard
+
+Ett testfall för att se att dashboarden fungerar korrekt och hämtar mätvärden från alla tre moduler har gjorts och finns dokumenterat i [Integration-TestCase.md](docs/Integration-TestCase.md).
 
 ## 8. Komma igång
 
@@ -157,6 +155,12 @@ Testning och testresultat dokumenteras när modulens verifiering är genomförd.
 
 Kör följande kommando från projektets rotmapp:
 
+Bygg backend och kontrollera att projektet kompilerar utan fel:
+```bash
+dotnet build MeasurementService/MeasurementService.Api/MeasurementService.Api/MeasurementService.Api.csproj
+```
+
+Starta backend:
 ```bash
 dotnet run --project MeasurementService/MeasurementService.Api/MeasurementService.Api/MeasurementService.Api.csproj
 ```
@@ -165,11 +169,54 @@ När applikationen startat visas vilken adress och port API:et lyssnar på i ter
 
 I utvecklingsmiljö finns även OpenAPI-dokumentation tillgänglig via `/openapi/v1.json`.
 
+### Starta climate relay
+
+Backend-API:et måste vara igång innan relay-applikationerna startas.
+
+Starta varje relay i en separat terminal. Varje relay vidarebefordrar mätvärden för sitt respektive mätområde till motsvarande POST-endpoint.
+
+Kommandona nedan använder `localhost:5276` som exempel på API-adress. Om API:et körs på en annan port eller i en annan miljö behöver URL:en uppdateras så att den stämmer överens med den aktuella konfigurationen.
+
+#### Indoor temperature
+```bash
+dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type inside-temp -url http://localhost:5276/api/measurements/inside/temperature
+```
+
+#### Outdoor temperature
+```bash
+dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type outside-temp -url http://localhost:5276/api/measurements/outside/temperature
+```
+
+#### Indoor humidity
+```bash
+dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type inside-humidity -url http://localhost:5276/api/measurements/indoor/humidity
+```
+
+### Starta dashboarden
+
+Dashboarden kan öppnas i genom t ex Visual Studio eller Visual Studio Code.
+
+**Visual Studio**
+
+1. Öppna projektets solution i Visual Studio.
+2. Leta upp `Dashboard/index.html` i Solution Explorer.
+3. Högerklicka på filen och välj **View in Browser** för att öppna dashboarden i webbläsaren.
+
+**Visual Studio Code**
+
+1. Öppna projektet i Visual Studio Code.
+2. Öppna `Dashboard/index.html`.
+3. Om tillägget Live Server är installerat, högerklicka på filen och välj **Open with Live Server**.
+
+Dashboarden använder den API-URL som är konfigurerad i `Dashboard/Scripts/dashboard.js`. Kontrollera att URL:en stämmer överens med den miljö där backend-API:et körs.
+
 ## 9. AI-användning
 
 AI har använts som stöd under utvecklingen för att förstå tekniska koncept, diskutera arkitektur och kodstruktur samt få hjälp med felsökning, testning och dokumentation.
 
 Kod och förslag har kontrollerats genom egen granskning, byggande av projektet och manuella tester av API:ets endpoints.
+
+ChatGPT har använts som stöd vid generering av HTML- och CSS-kod för dashboardens användargränssnitt. Den genererade koden har därefter granskats, anpassats och integrerats i projektet av gruppen.
 
 Gruppmedlemmarna ansvarar för att förstå och kunna förklara den kod och de lösningar som de har bidragit med.
 
@@ -177,6 +224,5 @@ Gruppmedlemmarna ansvarar för att förstå och kunna förklara den kod och de l
 
 - Mätvärden lagras för närvarande i minnet (in-memory storage).
 - Lagrade mätvärden försvinner när backend-applikationen startas om.
-- Dashboarden är ännu inte implementerad.
-- Integration med relay-applikationen behöver verifieras för samtliga mätområden.
-- Hela systemet behöver testas tillsammans efter att gruppens moduler har integrerats.
+- Systemet använder en enkel dashboard som hämtar och visar de senaste mätvärdena.
+- Systemet har verifierats genom manuella tester av API:ets endpoints samt integrationstest av dashboarden med samtliga tre mätområden.
