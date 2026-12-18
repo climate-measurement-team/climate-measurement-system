@@ -8,9 +8,7 @@ function updateMeasurement(valueElementId, timestampElementId, statusElementId, 
     statusElement.textContent = "Data received";
 }
 
-
-
-
+// Fetch latest indoor humidity from API
 async function fetchIndoorHumidity() {
     const apiUrl = "http://localhost:5276/api/measurements/indoor/humidity/latest";
 
@@ -41,10 +39,6 @@ async function fetchIndoorHumidity() {
             "Error fetching data";
     }
 }
-
-fetchIndoorHumidity();
-// Update indoor humidity every minute
-setInterval(fetchIndoorHumidity, 60_000);
 
 // Fetch latest outdoor temperature from API
 async function fetchOutdoorTemperature() {
@@ -84,10 +78,7 @@ async function fetchOutdoorTemperature() {
     }
 }
 
-// Fetch outdoor temperature immediately and update every minute
-fetchOutdoorTemperature();
-setInterval(fetchOutdoorTemperature, 60_000);
-
+//Fetch latest indoor temperature from API
 const INDOOR_TEMPERATURE_URL =
     "http://localhost:5276/api/measurements/inside/temperature/latest";
 
@@ -127,6 +118,14 @@ async function fetchIndoorTemperature() {
     }
 }
 
-fetchIndoorTemperature();
-// Update every minute (same as the humidity card)
-setInterval(fetchIndoorTemperature, 60_000);
+// Fetch all measurements immediately
+function fetchAllMeasurements() {
+    fetchIndoorHumidity();
+    fetchOutdoorTemperature();
+    fetchIndoorTemperature();
+}
+
+fetchAllMeasurements();
+
+// Update all measurements every minute
+setInterval(fetchAllMeasurements, 60_000);
