@@ -181,17 +181,17 @@ Kommandona nedan använder `localhost:5276` som exempel på API-adress. Om API:e
 
 #### Indoor temperature
 ```bash
-dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type inside-temp -url http://localhost:5276/api/measurements/inside/temperature
+.\ClimateRelay.exe -type inside-temp -url "http://localhost:5276/api/measurements/inside/temperature"
 ```
 
 #### Outdoor temperature
 ```bash
-dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type outside-temp -url http://localhost:5276/api/measurements/outside/temperature
+.\ClimateRelay.exe -type outside-temp -url "http://localhost:5276/api/measurements/outside/temperature"
 ```
 
 #### Indoor humidity
 ```bash
-dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type inside-humidity -url http://localhost:5276/api/measurements/indoor/humidity
+.\ClimateRelay.exe -type inside-humidity -url "http://localhost:5276/api/measurements/indoor/humidity"
 ```
 
 ### Starta dashboarden
