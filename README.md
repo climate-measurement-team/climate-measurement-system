@@ -52,7 +52,9 @@ climate-measurement-system/
 │
 ├── docs/
 │   ├── IndoorHumidity-TestCases.md
-│   └── test-outdoor-temperature.md
+│   ├── Integration-TestCase.md
+│   ├── test-outdoor-temperature.md
+│   └── testcase-indoor-temperature.md
 │
 ├── MeasurementService/
 │   └── MeasurementService.Api/
@@ -137,7 +139,7 @@ Testfall och testresultat dokumenteras i [test-outdoor-temperature.md](docs/test
 
 ### IndoorTemperature
 
-Testning och testresultat dokumenteras när modulens verifiering är genomförd.
+Testning och testresultat dokumenteras i [testcase-indoor-temperature.md](docs/testcase-indoor-temperature.md).
 
 ### Integrationstest av dashboard
 
