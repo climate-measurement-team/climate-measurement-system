@@ -52,7 +52,9 @@ climate-measurement-system/
 │
 ├── docs/
 │   ├── IndoorHumidity-TestCases.md
-│   └── test-outdoor-temperature.md
+│   ├── Integration-TestCase.md
+│   ├── test-outdoor-temperature.md
+│   └── testcase-indoor-temperature.md
 │
 ├── MeasurementService/
 │   └── MeasurementService.Api/
@@ -137,7 +139,7 @@ Testfall och testresultat dokumenteras i [test-outdoor-temperature.md](docs/test
 
 ### IndoorTemperature
 
-Testning och testresultat dokumenteras när modulens verifiering är genomförd.
+Testning och testresultat dokumenteras i [testcase-indoor-temperature.md](docs/testcase-indoor-temperature.md).
 
 ### Integrationstest av dashboard
 
@@ -179,17 +181,17 @@ Kommandona nedan använder `localhost:5276` som exempel på API-adress. Om API:e
 
 #### Indoor temperature
 ```bash
-dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type inside-temp -url http://localhost:5276/api/measurements/inside/temperature
+.\ClimateRelay.exe -type inside-temp -url "http://localhost:5276/api/measurements/inside/temperature"
 ```
 
 #### Outdoor temperature
 ```bash
-dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type outside-temp -url http://localhost:5276/api/measurements/outside/temperature
+.\ClimateRelay.exe -type outside-temp -url "http://localhost:5276/api/measurements/outside/temperature"
 ```
 
 #### Indoor humidity
 ```bash
-dotnet run --project climate-relay-source/ClimateRelay.csproj -- -type inside-humidity -url http://localhost:5276/api/measurements/indoor/humidity
+.\ClimateRelay.exe -type inside-humidity -url "http://localhost:5276/api/measurements/indoor/humidity"
 ```
 
 ### Starta dashboarden
